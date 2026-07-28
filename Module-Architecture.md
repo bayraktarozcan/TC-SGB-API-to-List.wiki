@@ -254,7 +254,7 @@ class PipelineStats(BaseModel):
 
 ### 3. `validator.py` — Data Validator
 
-**Responsibility**: IOC validation, type checking, RFC6761 compliance, format verification.
+**Responsibility**: IoC validation, type checking, RFC6761 compliance, format verification.
 
 ```python
 def validate_ioc(record: AddressRecord) -> ValidatedIOC | None:
@@ -264,7 +264,7 @@ def validate_records_batch(records: list[AddressRecord]) -> tuple[list[Validated
     """Validate a batch. Returns (valid, rejected)."""
 
 def _infer_ioc_type(value: str) -> IOCType | None:
-    """Infer IOC type from value when API type field is unavailable."""
+    """Infer IoC type from value when API type field is unavailable."""
 
 def _is_valid_domain(domain: str) -> list[str]:
     """Validate domain format. Returns list of error strings."""
@@ -317,7 +317,7 @@ def _normalize_ip(value: str) -> tuple[str, list[str]]:
 
 **Normalization Rules**:
 
-| IOC Type | Transform | Example Input | Example Output |
+| IoC Type | Transform | Example Input | Example Output |
 |----------|-----------|---------------|----------------|
 | domain | Lowercase, trim, punycode | `Evil.COM ` | `evil.com` |
 | domain | Remove trailing dot | `evil.com.` | `evil.com` |
@@ -330,7 +330,7 @@ def _normalize_ip(value: str) -> tuple[str, list[str]]:
 
 ### 5. `deduplicator.py` — Deduplication Engine
 
-**Responsibility**: Cross-type IOC deduplication using quality scores.
+**Responsibility**: Cross-type IoC deduplication using quality scores.
 
 ```python
 class DeduplicationResult:
@@ -339,7 +339,7 @@ class DeduplicationResult:
     merge_log: list[str]
 
 def deduplicate(scored_iocs: list[ScoredIOC], *, merge_metadata: bool = True) -> DeduplicationResult:
-    """Deduplicate IOCs. Keeps the one with the highest quality_score."""
+    """Deduplicate IoCs. Keeps the one with the highest quality_score."""
 
 def get_dedup_stats(before: int, after: int) -> dict[str, int]:
     """Return simple dedup stats: {before, after, removed}."""
@@ -347,7 +347,7 @@ def get_dedup_stats(before: int, after: int) -> dict[str, int]:
 
 **Deduplication Strategy**:
 1. Primary dedup: `(value, ioc_type)` exact match
-2. Cross-type dedup: domain extracted from URL matches an existing domain IOC
+2. Cross-type dedup: domain extracted from URL matches an existing domain IoC
 3. When duplicates found, keep the one with the highest `quality_score`
 4. Metadata from removed duplicates logged to `merge_log`
 
@@ -365,10 +365,10 @@ def score_iocs(iocs: list[NormalizedIOC], threshold: float = 20.0) -> list[Score
     """Score a batch, filtering out those below threshold."""
 
 def filter_false_positives(scored: list[ScoredIOC], min_score: float = 20.0) -> tuple[list[ScoredIOC], int]:
-    """Filter IOCs below the quality threshold."""
+    """Filter IoCs below the quality threshold."""
 
 def _extract_domain(value: str) -> str | None:
-    """Extract domain from IOC value (handles URLs)."""
+    """Extract domain from IoC value (handles URLs)."""
 
 def _is_benign_domain(domain: str) -> bool:
     """Check against 50+ known-good domains (google, github, microsoft, etc.)."""
@@ -401,7 +401,7 @@ risk: score < 20 → "high", score < 50 → "medium" (unless pattern checks alre
 
 ### 7. `outputs.py` — Output Engine
 
-**Responsibility**: Multi-format IOC output generation (17 formats).
+**Responsibility**: Multi-format IoC output generation (17 formats).
 
 ```python
 FORMAT_REGISTRY: dict[str, Callable | None]
@@ -806,7 +806,7 @@ class PipelineStats(BaseModel):
 
 ### 3. `validator.py` — Veri Dogrulayici
 
-**Sorumluluk**: IOC dogrulama, RFC6761 uyumlulugu, format dogrulama.
+**Sorumluluk**: IoC dogrulama, RFC6761 uyumlulugu, biçim dogrulama.
 
 ```python
 def validate_ioc(record: AddressRecord) -> ValidatedIOC | None:
@@ -816,10 +816,10 @@ def validate_records_batch(records: list[AddressRecord]) -> tuple[list[Validated
     """Toplu dogrulama. (gecerli, reddedilen) dondurur."""
 
 def _infer_ioc_type(value: str) -> IOCType | None:
-    """API tur alani bosken degerden IOC turu cikarir."""
+    """API tur alani bosken degerden IoC turu cikarir."""
 
 def _is_valid_domain(domain: str) -> list[str]:
-    """Domain formatini dogrular. Hata listesi dondurur."""
+    """Domain biçimini dogrular. Hata listesi dondurur."""
 
 def _is_rfc6761(domain: str) -> bool:
     """Domain'in RFC6761 ayirt edici olup olmadigini kontrol eder."""
@@ -837,18 +837,18 @@ def _is_reserved_domain(domain: str) -> bool:
 |-------|---------|---------|
 | Bos deger | URL alani dolu olmali | Reddet |
 | Gecersiz tur | API turu IOCType enum ile eslesmeli veya cikarilabilmeli | Reddet |
-| Domain formati | RFC952/1035 uyumlu, maks 253 karakter, etiket basina maks 63 | Reddet |
+| Domain biçimi | RFC952/1035 uyumlu, maks 253 karakter, etiket basina maks 63 | Reddet |
 | RFC6761 | localhost, example.com, test.com degil | Reddet |
 | Ozel TLD | .local, .lan, .home, .internal degil | Reddet |
 | Rezerve domain | schemas.microsoft.com, w3.org degil | Reddet |
 | IP gecerliligi | Gecerli IPv4/IPv6 adresi | Reddet |
-| Tarih ayristirma | ISO8601 formati | Basarisizsa None birak |
+| Tarih ayristirma | ISO8601 biçimi | Basarisizsa None birak |
 
 ---
 
 ### 4. `normalizer.py` — Veri Normalizatoru
 
-**Sorumluluk**: Format kanoniklestirme, ture donusum, meta veri standartlastirma.
+**Sorumluluk**: Biçim kanoniklestirme, ture donusum, meta veri standartlastirma.
 
 ```python
 def normalize_ioc(validated: ValidatedIOC) -> NormalizedIOC | None:
@@ -869,7 +869,7 @@ def _normalize_ip(value: str) -> tuple[str, list[str]]:
 
 **Normallestirme Kurallari**:
 
-| IOC Turu | Donusum | Ornek Girdi | Ornek Cikti |
+| IoC Turu | Donusum | Ornek Girdi | Ornek Cikti |
 |----------|---------|-------------|-------------|
 | domain | Kucuk harf, kirpma, punycode | `Evil.COM ` | `evil.com` |
 | domain | Sondaki noktayi kaldir | `evil.com.` | `evil.com` |
@@ -882,7 +882,7 @@ def _normalize_ip(value: str) -> tuple[str, list[str]]:
 
 ### 5. `deduplicator.py` — Tekillestirme Motoru
 
-**Sorumluluk**: Kalite puanlari kullanan cruz tur IOC tekrar kaldirma.
+**Sorumluluk**: Kalite puanlari kullanan cruz tur IoC tekrar kaldirma.
 
 ```python
 class DeduplicationResult:
@@ -891,7 +891,7 @@ class DeduplicationResult:
     merge_log: list[str]
 
 def deduplicate(scored_iocs: list[ScoredIOC], *, merge_metadata: bool = True) -> DeduplicationResult:
-    """IOC'leri tekrar kaldirir. En yuksek kalite puani olani korur."""
+    """IoC'leri tekrar kaldirir. En yuksek kalite puani olani korur."""
 
 def get_dedup_stats(before: int, after: int) -> dict[str, int]:
     """Basit tekrar kaldirma istatistikleri dondurur: {before, after, removed}."""
@@ -899,7 +899,7 @@ def get_dedup_stats(before: int, after: int) -> dict[str, int]:
 
 **Tekillestirme Stratejisi**:
 1. Birincil tekrar kaldirma: `(value, ioc_type)` tam eslesme
-2. Cruz tur tekrar kaldirma: URL'den cikarilan domain mevcut bir domain IOC ile eslesir
+2. Cruz tur tekrar kaldirma: URL'den cikarilan domain mevcut bir domain IoC ile eslesir
 3. Tekrarlananlar bulundugunda en yuksek `quality_score` olani korunur
 4. Kaldirilan tekrarlardan gelen meta veri `merge_log`'a kaydedilir
 
@@ -917,10 +917,10 @@ def score_iocs(iocs: list[NormalizedIOC], threshold: float = 20.0) -> list[Score
     """Toplu puanlama, esik altindakileri filtreler."""
 
 def filter_false_positives(scored: list[ScoredIOC], min_score: float = 20.0) -> tuple[list[ScoredIOC], int]:
-    """Kalite esigi altindaki IOC'leri filtreler."""
+    """Kalite esigi altindaki IoC'leri filtreler."""
 
 def _extract_domain(value: str) -> str | None:
-    """IOC degerinden domain cikarir (URL'leri isler)."""
+    """IoC degerinden domain cikarir (URL'leri isler)."""
 
 def _is_benign_domain(domain: str) -> bool:
     """50+ bilinen iyi domain'e karsi kontrol eder (google, github, microsoft, vb.)."""
@@ -953,7 +953,7 @@ risk: puan < 20 → "high", puan < 50 → "medium" (kalip kontrolleri "high" bel
 
 ### 7. `outputs.py` — Cikti Motoru
 
-**Sorumluluk**: Coklu formatli IOC cikti uretimi (17 format).
+**Sorumluluk**: Coklu biçimli IoC cikti uretimi (17 biçim).
 
 ```python
 FORMAT_REGISTRY: dict[str, Callable | None]
@@ -981,7 +981,7 @@ def generate_all(scored: list[ScoredIOC], output_dir: Path, formats: list[str] |
 
 **Cikti Formatlari**:
 
-| Format | Dosya | Aciklama |
+| Biçim | Dosya | Aciklama |
 |--------|-------|----------|
 | NextDNS | `nextdns.txt` | NextDNS engelleme listesi |
 | AdGuard | `adguard.txt` | AdGuard Home engelleme listesi |
@@ -997,7 +997,7 @@ def generate_all(scored: list[ScoredIOC], output_dir: Path, formats: list[str] |
 | CrowdSec | `crowdsec.yaml` | CrowdSec senaryo YAML'i |
 | CSV | `ioc_data.csv` |virgulle ayrılmış degerler |
 | JSON | `ioc_data.json` | Yapilandirilmis JSON |
-| YAML | `ioc_data.yaml` | YAML formati |
+| YAML | `ioc_data.yaml` | YAML biçimi |
 | SQLite | `ioc_database.sqlite` | SQLite veritabani |
 
 ---
