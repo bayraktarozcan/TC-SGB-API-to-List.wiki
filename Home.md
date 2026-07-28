@@ -15,13 +15,13 @@ TC-SGB-API-to-List is an automated threat intelligence pipeline that ingests Ind
 
 | Property | Value |
 |----------|-------|
-| **API Source** | TC SGB Threat Intelligence API (`https://threatintel.sgbsg.gov.tr/api/v1`) |
+| **API Source** | TC SGB Threat Intelligence API (`https://siberguvenlik.gov.tr`) |
 | **Auth Required** | None (public API) |
 | **Pipeline Stages** | Fetch → Validate → Normalize → Dedup → Score → Output |
-| **Output Formats** | 16+ (JSON, CSV, STIX 2.1, MISP, Sigma, YARA, nftables, MikroTik, Suricata, etc.) |
+| **Output Formats** | 17 (JSON, CSV, STIX 2.1, MISP, Sigma, YARA, nftables, MikroTik, Suricata, etc.) |
 | **Python Version** | 3.11+ |
 | **License** | MIT |
-| **Test Suite** | 330 tests, 73% coverage |
+| **Test Suite** | 438 tests, 100% coverage |
 
 ---
 
@@ -50,16 +50,13 @@ TC SGB API ──► Fetch ──► Validate ──► Normalize ──► Dedu
 ```bash
 git clone https://github.com/bayraktarozcan/TC-SGB-API-to-List.git
 cd TC-SGB-API-to-List
-python -m venv .venv
-.venv\Scripts\activate          # Windows
-# source .venv/bin/activate     # macOS/Linux
-pip install -r requirements.txt
+pip install -e .
 
 # Fetch all IOC data
-python -m scripts.main fetch
+tc-sgb fetch
 
 # Generate all output formats
-python -m scripts.main generate
+tc-sgb generate -i output/raw_records.json
 ```
 
 ---
@@ -102,13 +99,13 @@ TC-SGB-API-to-List, T.C. Siber Güvenlik Başkanlığı (TC SGB) kamu API'sinden
 
 | Özellik | Değer |
 |---------|-------|
-| **API Kaynağı** | TC SGB Tehdit İstihbaratı API'si (`https://threatintel.sgbsg.gov.tr/api/v1`) |
+| **API Kaynağı** | TC SGB Tehdit İstihbaratı API'si (`https://siberguvenlik.gov.tr`) |
 | **Kimlik Doğrulama** | Gerekli değil (kamu API'si) |
 | **Hat Aşamaları** | Çekme → Doğrulama → Normalleştirme → Yineleme Kaldırma → Puanlama → Çıktı |
-| **Çıktı Formatları** | 16+ (JSON, CSV, STIX 2.1, MISP, Sigma, YARA, nftables, MikroTik, Suricata, vb.) |
+| **Çıktı Formatları** | 17 (JSON, CSV, STIX 2.1, MISP, Sigma, YARA, nftables, MikroTik, Suricata, vb.) |
 | **Python Sürümü** | 3.11+ |
 | **Lisans** | MIT |
-| **Test Takımı** | 330 test, %73 kapsama |
+| **Test Takımı** | 438 test, %100 kapsama |
 
 ---
 
@@ -137,16 +134,13 @@ TC SGB API ──► Çekme ──► Doğrulama ──► Normalleştirme ─�
 ```bash
 git clone https://github.com/bayraktarozcan/TC-SGB-API-to-List.git
 cd TC-SGB-API-to-List
-python -m venv .venv
-.venv\Scripts\activate          # Windows
-# source .venv/bin/activate     # macOS/Linux
-pip install -r requirements.txt
+pip install -e .
 
 # Tüm IOC verilerini çek
-python -m scripts.main fetch
+tc-sgb fetch
 
 # Tüm çıktı formatlarını üret
-python -m scripts.main generate
+tc-sgb generate -i output/raw_records.json
 ```
 
 ---
