@@ -494,7 +494,7 @@ Kalite / güven puanı eklenmiş bir IoC.
 
 ### PipelineStats
 
-Bir hattı çalıştırma sırasında toplanan istatistikler.
+Bir hat çalıştırma sırasında toplanan istatistikler.
 
 | Alan | Tip | Varsayılan | Açıklama |
 |------|-----|-----------|----------|
@@ -511,7 +511,7 @@ Bir hattı çalıştırma sırasında toplanan istatistikler.
 | `quality_rejected` | `int` | `0` | Kalite tarafından reddedilen |
 | `duplicates_removed` | `int` | `0` | Kaldırılan mükerrer kayıt |
 | `fetch_duration_seconds` | `float` | `0.0` | Çekme süresi |
-| `pipeline_duration_seconds` | `float` | `0.0` | Toplam hattı süresi |
+| `pipeline_duration_seconds` | `float` | `0.0` | Toplam hat süresi |
 | `errors` | `list[str]` | `[]` | Hata mesajları |
 
 ## İstemci Modelleri

@@ -236,7 +236,7 @@ This document presents a STRIDE-based threat model for the TC-SGB-API-to-List th
 
 ## Genel Bakış
 
-Bu belge, TC-SGB-API-to-List tehdit istihbarat hattı için STRIDE tabanlı bir tehdit modeli sunmaktadır. Sistem, harici bir API'den IoC verilerini alır, birden fazla aşamadan geçirir ve çeşitli biçimlere çıktı üretir.
+Bu belge, TC-SGB-API-to-List tehdit istihbaratı hattı için STRIDE tabanlı bir tehdit modeli sunmaktadır. Sistem, harici bir API'den IoC verilerini alır, birden fazla aşamadan geçirir ve çeşitli biçimlere çıktı üretir.
 
 ## Sistem Sınırı
 
@@ -275,8 +275,8 @@ Bu belge, TC-SGB-API-to-List tehdit istihbarat hattı için STRIDE tabanlı bir 
 | ID | Tehdit | Açıklama | Olasılık | Etki | Azaltma |
 |----|--------|----------|----------|------|---------|
 | S-01 | API Taklidi | Saldırgan kötü amaçlı IoC sunan sahte bir API uç noktası oluşturur | DÜŞÜK | KRİTİK | Sertifika sabitleme, TLS doğrulama, yapılandırmadaki API URL'sini doğrulama |
-| S-02 | DNS Taklidi | DNS zehirlenmesi API çağrılarını salırgan sunucusuna yönlendirir | DÜŞÜK | KRİTİK | IP tabanlı bağlantı veya DNS-over-HTTPS kullanımı, sertifikaları doğrulama |
-| S-03 | Araadamıcı Saldırı | Saldıran transitteki API yanıtlarını dinler | ORTA | YÜKSEK | TLS 1.2+ zorunlu kılma, sertifikaları doğrulama, HSTS |
+| S-02 | DNS Taklidi | DNS zehirlenmesi API çağrılarını saldırgan sunucusuna yönlendirir | DÜŞÜK | KRİTİK | IP tabanlı bağlantı veya DNS-over-HTTPS kullanımı, sertifikaları doğrulama |
+| S-03 | Ortadaki Adam Saldırısı | Saldıran transitteki API yanıtlarını dinler | ORTA | YÜKSEK | TLS 1.2+ zorunlu kılma, sertifikaları doğrulama, HSTS |
 | S-04 | Veri Kaynağı Taklidi | Ele geçirilmiş üst beslemeler yanlış IoC'ler enjekte eder | DÜŞÜK | YÜKSEK | Kontrol toplamı doğrulama, kaynak atıfı, anormallik tespiti |
 
 **Azaltma Önlemleri**:
@@ -338,7 +338,7 @@ Bu belge, TC-SGB-API-to-List tehdit istihbarat hattı için STRIDE tabanlı bir 
 
 | ID | Tehdit | Açıklama | Olasılık | Etki | Azaltma |
 |----|--------|----------|----------|------|---------|
-| D-01 | API Hız Sınırı | TC SGB API isteklerimizi engeller veya yavaşlatır | ORTA | ORTA | Saygılı hız sınırlama, üssel geri çekilme |
+| D-01 | API Hız Sınırı | TC SGB API isteklerimizi engeller veya yavaşlatır | ORTA | ORTA | Saygılı hız sınırlama, üstel geri çekilme |
 | D-02 | Kaynak Tüketimi | Aşırı büyük veri seti belleği/diski tüketir | DÜŞÜK | YÜKSEK | Bellek açısından verimli işleme, akış, sınırlar |
 | D-03 | Disk Alanı Tüketimi | Çıktı dosyaları mevcut diskin tamamını tüketir | DÜŞÜK | ORTA | Disk alanı kontrolleri, çıktı boyutu sınırları |
 | D-04 | İşlemci Tüketimi | Karmaşık işleme sistemi bloke eder | DÜŞÜK | DÜŞÜK | Eşzamanlı işleme, kaynak sınırları |
@@ -434,7 +434,7 @@ Bu belge, TC-SGB-API-to-List tehdit istihbarat hattı için STRIDE tabanlı bir 
 
 ### Düzeltici Kontroller
 
-1. **Yeniden Deneme Mantığı**: Geçici hatalar için üssel geri çekilme
+1. **Yeniden Deneme Mantığı**: Geçici hatalar için üstel geri çekilme
 2. **Zarif Bozulma**: Hatalarda kısmi verilerle devam etme
 3. **Geri Alma**: Sürüm etiketli sürümler geri almayı sağlar
 4. **Olay Müdahalesi**: Güvenlik olayları için belgelenmiş prosedürler

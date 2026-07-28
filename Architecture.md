@@ -336,7 +336,7 @@ TC-SGB-API-to-List sistemi, Türkiye Ulusal Siber Güvenlik Direktörlüğü (TC
 
 | Bileşen          | Teknoloji      | Amaç                            |
 |------------------|----------------|----------------------------------|
-| CI/CD            | GitHub Actions | Otomatik hattı                   |
+| CI/CD            | GitHub Actions | Otomatik Hat                   |
 | Sürümleme        | SemVer         | Yayın yönetimi                   |
 | Paketleme        | setuptools     | Paket oluşturma                  |
 | Kayıt Defteri    | PyPI           | Paket dağıtımı                   |

@@ -333,7 +333,7 @@ TC SGB lisans kısıtlamaları kullanım senaryonuz için çok kısıtlayıcıys
 
 ## Sorumluluk Reddi
 
-> **SORUMLULUK REDDİ**: Bu belge, yalnızca referans amaçlı olarak Türkiye Ulusal Siber Güvenlik Müdürlüğü tarafından yayımlanan yasal uyarıların bir özetini sunmaktadır. Hukuki tavsiye niteliği taşımamaktadır. https://siberguvenlik.gov.tr/yasal-uyarilar adresindeki orijinal Türkçe metin yetkili kaynaktır. TC SGB verilerinin kullanımıyla ilgili hukuki sorularınız için Türk fikri mülkiyet hukumuna hakim nitelikli hukuki danışmana başvurunuz.
+> **SORUMLULUK REDDİ**: Bu belge, yalnızca referans amaçlı olarak Türkiye Ulusal Siber Güvenlik Müdürlüğü tarafından yayımlanan yasal uyarıların bir özetini sunmaktadır. Hukuki tavsiye niteliği taşımamaktadır. https://siberguvenlik.gov.tr/yasal-uyarilar adresindeki orijinal Türkçe metin yetkili kaynaktır. TC SGB verilerinin kullanımıyla ilgili hukuki sorularınız için Türk fikri mülkiyet hukukuna hakim nitelikli hukuki danışmana başvurunuz.
 
 ---
 
