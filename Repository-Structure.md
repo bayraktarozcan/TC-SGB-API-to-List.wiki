@@ -37,7 +37,7 @@ TC-SGB-API-to-List/
 │       ├── normalizer.py              # Data normalization functions
 │       ├── deduplicator.py            # Deduplication engine
 │       ├── quality.py                 # Quality scoring & FP detection
-│       ├── outputs.py                 # Output generation (17 formats)
+│       ├── outputs.py                 # Output generation (16 formats)
 │       └── pipeline.py                # Pipeline orchestrator
 │
 ├── tests/                             # Flat test structure (no subdirs)
@@ -57,23 +57,23 @@ TC-SGB-API-to-List/
 │
 ├── output/                            # Generated output files
 │   ├── .gitkeep
-│   ├── raw_records.json
+│   ├── raw_records.json               # ⚠ Large-format files are NOT tracked in git — published to the rolling release `ioc-data`
 │   ├── threat_intel_adguard.txt
 │   ├── threat_intel_csv.csv
 │   ├── threat_intel_crowdsec.yaml
 │   ├── threat_intel_dnsmasq.conf
 │   ├── threat_intel_ipset.ipset
-│   ├── threat_intel_json.json
+│   ├── threat_intel_json.json         # ⚠ See note above (published via `ioc-data` release)
 │   ├── threat_intel_mikrotik.rsc
 │   ├── threat_intel_nextdns.txt
 │   ├── threat_intel_nftables.nft
 │   ├── threat_intel_pihole.txt
 │   ├── threat_intel_rpz.zone
-│   ├── threat_intel_sqlite.db
-│   ├── threat_intel_suricata.json
+│   ├── threat_intel_sqlite.db         # ⚠ See note above (published via `ioc-data` release)
+│   ├── threat_intel_suricata.json     # ⚠ See note above (published via `ioc-data` release)
 │   ├── threat_intel_technitium.zone
 │   ├── threat_intel_unbound.conf
-│   ├── threat_intel_yaml.yaml
+│   ├── threat_intel_yaml.yaml         # ⚠ See note above (published via `ioc-data` release)
 │   └── logs/
 │       └── ioc_changelog.md
 │
@@ -144,13 +144,13 @@ TC-SGB-API-to-List/
 | `normalizer.py` | Functions: `normalize_ioc()`, `normalize_batch()`, plus type-specific normalizers |
 | `deduplicator.py` | `DeduplicationResult` class, functions: `deduplicate()`, `get_dedup_stats()` |
 | `quality.py` | Functions: `score_ioc()`, `score_iocs()`, `filter_false_positives()`, plus FP detection helpers |
-| `outputs.py` | 17 `generate_*()` functions + `FORMAT_REGISTRY` dict + `generate_all()` orchestrator |
+| `outputs.py` | 16 `generate_*()` functions + `FORMAT_REGISTRY` dict + `generate_all()` orchestrator |
 | `pipeline.py` | `Pipeline` class (orchestrator), `run_pipeline_sync()` entry point |
 | `changelog.py` | Functions: `generate_changelog()`, `format_changelog_markdown()`, IoC diff engine |
 
 ### Tests (`tests/`)
 
-Flat structure — no subdirectories. 14 files total, 438 tests, 100% coverage.
+Flat structure — no subdirectories. 15 files total, 477 tests, 99% coverage.
 
 | File | Focus |
 |------|-------|
@@ -167,6 +167,8 @@ Flat structure — no subdirectories. 14 files total, 438 tests, 100% coverage.
 | `test_regression.py` | Snapshot / output stability |
 | `test_fuzz.py` | Property-based & fuzz testing |
 | `test_performance.py` | Throughput benchmarks |
+| `test_changelog.py` | Changelog generation & diff engine |
+| `test_main.py` | CLI entry point & pipeline wiring |
 
 ### Build & CI
 
@@ -299,7 +301,7 @@ TC-SGB-API-to-List/
 │       ├── normalizer.py              # Veri normalizasyon fonksiyonları
 │       ├── deduplicator.py            # Tekilleştirme motoru
 │       ├── quality.py                 # Kalite puanlama ve FP tespiti
-│       ├── outputs.py                 # Çıktı üretimi (17 biçim)
+│       ├── outputs.py                 # Çıktı üretimi (16 biçim)
 │       └── pipeline.py                # Hat orkestratörü
 │
 ├── tests/                             # Düz test yapısı (alt dizin yok)
@@ -319,23 +321,23 @@ TC-SGB-API-to-List/
 │
 ├── output/                            # Üretilen çıktı dosyaları
 │   ├── .gitkeep
-│   ├── raw_records.json
+│   ├── raw_records.json               # ⚠ Büyük biçim dosyaları git'te İZLENMEZ — `ioc-data` yuvarlanan release'i ile yayınlanır
 │   ├── threat_intel_adguard.txt
 │   ├── threat_intel_csv.csv
 │   ├── threat_intel_crowdsec.yaml
 │   ├── threat_intel_dnsmasq.conf
 │   ├── threat_intel_ipset.ipset
-│   ├── threat_intel_json.json
+│   ├── threat_intel_json.json         # ⚠ Yukarıdaki nota bakın (`ioc-data` release'i ile yayınlanır)
 │   ├── threat_intel_mikrotik.rsc
 │   ├── threat_intel_nextdns.txt
 │   ├── threat_intel_nftables.nft
 │   ├── threat_intel_pihole.txt
 │   ├── threat_intel_rpz.zone
-│   ├── threat_intel_sqlite.db
-│   ├── threat_intel_suricata.json
+│   ├── threat_intel_sqlite.db         # ⚠ Yukarıdaki nota bakın (`ioc-data` release'i ile yayınlanır)
+│   ├── threat_intel_suricata.json     # ⚠ Yukarıdaki nota bakın (`ioc-data` release'i ile yayınlanır)
 │   ├── threat_intel_technitium.zone
 │   ├── threat_intel_unbound.conf
-│   ├── threat_intel_yaml.yaml
+│   ├── threat_intel_yaml.yaml         # ⚠ Yukarıdaki nota bakın (`ioc-data` release'i ile yayınlanır)
 │   └── logs/
 │       └── ioc_changelog.md
 │
@@ -406,13 +408,13 @@ TC-SGB-API-to-List/
 | `normalizer.py` | Fonksiyonlar: `normalize_ioc()`, `normalize_batch()`, türe özgü normalleştiriciler |
 | `deduplicator.py` | `DeduplicationResult` sınıfı, fonksiyonlar: `deduplicate()`, `get_dedup_stats()` |
 | `quality.py` | Fonksiyonlar: `score_ioc()`, `score_iocs()`, `filter_false_positives()`, FP tespit yardımcıları |
-| `outputs.py` | 17 `generate_*()` fonksiyonu + `FORMAT_REGISTRY` sözlüğü + `generate_all()` orkestratörü |
+| `outputs.py` | 16 `generate_*()` fonksiyonu + `FORMAT_REGISTRY` sözlüğü + `generate_all()` orkestratörü |
 | `pipeline.py` | `Pipeline` sınıfı (orkestratör), `run_pipeline_sync()` giriş noktası |
 | `changelog.py` | Fonksiyonlar: `generate_changelog()`, `format_changelog_markdown()`, IoC fark motoru |
 
 ### Testler (`tests/`)
 
-Düz yapı — alt dizin yok. Toplam 13 dosya, 438 test, %100 kapsama.
+Düz yapı — alt dizin yok. Toplam 15 dosya, 452 test, %99 kapsama.
 
 | Dosya | Odak |
 |-------|------|
@@ -429,6 +431,8 @@ Düz yapı — alt dizin yok. Toplam 13 dosya, 438 test, %100 kapsama.
 | `test_regression.py` | Anlık görüntü / çıktı kararlılığı |
 | `test_fuzz.py` | Özelliğe dayalı ve fuzz testleri |
 | `test_performance.py` | Verimlilik ölçümleri |
+| `test_changelog.py` | Changelog üretimi ve fark motoru |
+| `test_main.py` | CLI giriş noktası ve hat bağlantısı |
 
 ### Derleme ve CI
 

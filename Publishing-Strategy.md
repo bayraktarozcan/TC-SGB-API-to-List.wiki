@@ -37,7 +37,7 @@ This document defines the distribution and publishing strategy for the TC-SGB-AP
   |                   |     |                   |     |  .stix.json   |
   +-------------------+     +-------------------+     |  .html        |
                                                        |  .md          |
-                                                       |  ...17       |
+                                                       |  ...16       |
                                                        +---------------+
 ```
 
@@ -129,7 +129,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "tc-sgb"
 version = "1.1.0"
-description = "Turkish National Cyber Security Directorate IoC processor"
+description = "T.C. Siber Güvenlik Başkanlığı IoC processor"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"
@@ -278,9 +278,9 @@ def generate_checksums(output_dir: Path) -> Path:
   },
   "quality": {
     "overall_score": 0.94,
-    "records_passed": 478200,
-    "records_failed": 5490,
-    "duplicates_removed": 23500
+    "records_passed": 478500,
+    "records_failed": 5190,
+    "duplicates_removed": 8400
   }
 }
 ```
@@ -310,10 +310,10 @@ def generate_checksums(output_dir: Path) -> Path:
 
 ```yaml
 # .github/workflows/scheduled.yml
-name: Daily Pipeline
+name: Weekly Pipeline
 on:
   schedule:
-    - cron: "0 6 * * *"  # Daily at 6 AM UTC
+    - cron: "0 22 * * 5"  # Weekly on Friday 22:00 UTC
 
 jobs:
   fetch-and-process:
@@ -434,7 +434,7 @@ Bu belge, TC-SGB-API-to-List projesi için dağıtım ve yayın stratejisini, Gi
   |                   |     |                   |     |  .stix.json   |
   +-------------------+     +-------------------+     |  .html        |
                                                        |  .md          |
-                                                       |  ...17       |
+                                                       |  ...16       |
                                                        +---------------+
 ```
 
@@ -526,7 +526,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "tc-sgb"
 version = "1.1.0"
-description = "Turkish National Cyber Security Directorate IoC processor"
+description = "T.C. Siber Güvenlik Başkanlığı IoC processor"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"
@@ -675,9 +675,9 @@ def generate_checksums(output_dir: Path) -> Path:
   },
   "quality": {
     "overall_score": 0.94,
-    "records_passed": 478200,
-    "records_failed": 5490,
-    "duplicates_removed": 23500
+    "records_passed": 478500,
+    "records_failed": 5190,
+    "duplicates_removed": 8400
   }
 }
 ```
@@ -707,10 +707,10 @@ def generate_checksums(output_dir: Path) -> Path:
 
 ```yaml
 # .github/workflows/scheduled.yml
-name: Daily Pipeline
+name: Weekly Pipeline
 on:
   schedule:
-    - cron: "0 6 * * *"  # Daily at 6 AM UTC
+    - cron: "0 22 * * 5"  # Weekly on Friday 22:00 UTC
 
 jobs:
   fetch-and-process:
