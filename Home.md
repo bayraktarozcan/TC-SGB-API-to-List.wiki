@@ -56,7 +56,7 @@ pip install -e .
 tc-sgb fetch
 
 # Generate all output formats
-tc-sgb generate -i output/raw_records.json
+tc-sgb generate -i Output/raw_records.json
 ```
 
 ---
@@ -81,6 +81,7 @@ tc-sgb generate -i output/raw_records.json
 - [Risk Analysis](Risk-Analysis) — Risk assessment and mitigation
 - [Roadmap](Roadmap) — Future plans and milestones
 - [Legal Notices](Legal-Notices) — Legal and compliance notices
+- [Troubleshooting](Troubleshooting) — Fixes for common failures
 
 ---
 
@@ -139,7 +140,7 @@ pip install -e .
 tc-sgb fetch
 
 # Tüm çıktı biçimlerini üret
-tc-sgb generate -i output/raw_records.json
+tc-sgb generate -i Output/raw_records.json
 ```
 
 ---
@@ -164,3 +165,4 @@ tc-sgb generate -i output/raw_records.json
 - [Risk Analizi](Risk-Analysis#-türkçe) — Risk değerlendirmesi ve azaltma
 - [Yol Haritası](Roadmap#-türkçe) — Gelecek planları ve dönüm noktaları
 - [Yasal Bildirimler](Legal-Notices#-türkçe) — Hukuki ve uyum bildirimleri
+- [Sorun Giderme](Troubleshooting#-türkçe) — Sık arızaların düzeltmeleri

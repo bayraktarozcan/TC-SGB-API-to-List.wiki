@@ -39,7 +39,7 @@ This document defines the comprehensive testing strategy for the TC-SGB-API-to-L
 
 ### 1. Unit Tests (60%)
 
-**Location**: `tests/` (flat structure, no subdirectories)
+**Location**: `Tests/` (flat structure, no subdirectories)
 
 **Purpose**: Test individual modules in isolation with mocked dependencies.
 
@@ -64,14 +64,14 @@ This document defines the comprehensive testing strategy for the TC-SGB-API-to-L
 
 ```python
 import pytest
-from scripts.src.validator import validate_ioc
-from scripts.src.models import AddressRecord, IOCType
+from Scripts.src.validator import validate_ioc
+from Scripts.src.models import AddressRecord, IoCType
 
 
 def test_valid_record_passes():
     record = AddressRecord(
         id="1",
-        type=IOCType.DOMAIN,
+        type=IoCType.DOMAIN,
         value="evil.com",
         first_seen="2025-01-15T10:00:00Z",
         last_seen="2025-01-20T10:00:00Z",
@@ -86,7 +86,7 @@ def test_empty_value_rejected():
     with pytest.raises(ValidationError, match="min_length"):
         AddressRecord(
             id="1",
-            type=IOCType.DOMAIN,
+            type=IoCType.DOMAIN,
             value="",
             first_seen="2025-01-15T10:00:00Z",
             last_seen="2025-01-20T10:00:00Z",
@@ -110,7 +110,7 @@ Integration coverage is achieved through `test_pipeline.py` which exercises the 
 ```toml
 # pyproject.toml
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["Tests"]
 markers = [
     "unit: Unit tests",
     "integration: Integration tests",
@@ -133,9 +133,9 @@ addopts = [
 ```toml
 # pyproject.toml
 [tool.coverage.run]
-source = ["scripts"]
+source = ["Scripts"]
 branch = true
-omit = ["tests/*"]
+omit = ["Tests/*"]
 
 [tool.coverage.report]
 fail_under = 90
@@ -150,21 +150,21 @@ exclude_lines = [
 ### Test Fixtures
 
 ```python
-# tests/conftest.py
+# Tests/conftest.py
 import pytest
-from scripts.src.models import IOCRecord, IOCType, IOCStatus
+from Scripts.src.models import IoCRecord, IoCType, IoCStatus
 
 
 @pytest.fixture
 def sample_ioc_record():
     """Create a valid IoC record for testing."""
-    return IOCRecord(
+    return IoCRecord(
         id=1,
-        type=IOCType.DOMAIN,
+        type=IoCType.DOMAIN,
         value="evil-example.com",
         first_seen="2025-01-15T10:00:00Z",
         last_seen="2025-01-20T14:30:00Z",
-        status=IOCStatus.ACTIVE,
+        status=IoCStatus.ACTIVE,
     )
 
 
@@ -172,13 +172,13 @@ def sample_ioc_record():
 def sample_ioc_batch():
     """Create a batch of IoC records for testing."""
     return [
-        IOCRecord(
+        IoCRecord(
             id=i,
-            type=IOCType.DOMAIN,
+            type=IoCType.DOMAIN,
             value=f"evil{i}.com",
             first_seen="2025-01-15T10:00:00Z",
             last_seen="2025-01-20T14:30:00Z",
-            status=IOCStatus.ACTIVE,
+            status=IoCStatus.ACTIVE,
         )
         for i in range(1, 101)
     ]
@@ -217,10 +217,10 @@ pytest -m unit
 pytest --cov=scripts --cov-report=html
 
 # Run specific test file
-pytest tests/unit/test_validator.py
+pytest Tests/unit/test_validator.py
 
 # Run specific test
-pytest tests/test_validator.py::test_valid_record_passes
+pytest Tests/test_validator.py::test_valid_record_passes
 
 # Run property tests with more examples
 pytest -m property --hypothesis-seed=0
@@ -357,7 +357,7 @@ Bu belge, TC-SGB-API-to-List projesi için kapsamlı test stratejisini tanımlar
 
 ### 1. Birim Testleri (%60)
 
-**Konum**: `tests/` (düz yapı, alt dizin yok)
+**Konum**: `Tests/` (düz yapı, alt dizin yok)
 
 **Amaç**: Bağımlılıkları taklit ederek bireysel modülleri izole olarak test etmek.
 
@@ -377,14 +377,14 @@ Bu belge, TC-SGB-API-to-List projesi için kapsamlı test stratejisini tanımlar
 
 ```python
 import pytest
-from scripts.src.validator import validate_ioc
-from scripts.src.models import AddressRecord, IOCType
+from Scripts.src.validator import validate_ioc
+from Scripts.src.models import AddressRecord, IoCType
 
 
 def test_valid_record_passes():
     record = AddressRecord(
         id="1",
-        type=IOCType.DOMAIN,
+        type=IoCType.DOMAIN,
         value="evil.com",
         first_seen="2025-01-15T10:00:00Z",
         last_seen="2025-01-20T10:00:00Z",
@@ -399,7 +399,7 @@ def test_empty_value_rejected():
     with pytest.raises(ValidationError, match="min_length"):
         AddressRecord(
             id="1",
-            type=IOCType.DOMAIN,
+            type=IoCType.DOMAIN,
             value="",
             first_seen="2025-01-15T10:00:00Z",
             last_seen="2025-01-20T10:00:00Z",
@@ -423,7 +423,7 @@ Entegrasyon kapsamı `test_pipeline.py` aracılığıyla sağlanır; bu dosya sa
 ```toml
 # pyproject.toml
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["Tests"]
 markers = [
     "unit: Unit tests",
     "integration: Integration tests",
@@ -446,9 +446,9 @@ addopts = [
 ```toml
 # pyproject.toml
 [tool.coverage.run]
-source = ["scripts"]
+source = ["Scripts"]
 branch = true
-omit = ["tests/*"]
+omit = ["Tests/*"]
 
 [tool.coverage.report]
 fail_under = 90
@@ -463,21 +463,21 @@ exclude_lines = [
 ### Test Fixture'ları
 
 ```python
-# tests/conftest.py
+# Tests/conftest.py
 import pytest
-from scripts.src.models import IOCRecord, IOCType, IOCStatus
+from Scripts.src.models import IoCRecord, IoCType, IoCStatus
 
 
 @pytest.fixture
 def sample_ioc_record():
     """Create a valid IoC record for testing."""
-    return IOCRecord(
+    return IoCRecord(
         id=1,
-        type=IOCType.DOMAIN,
+        type=IoCType.DOMAIN,
         value="evil-example.com",
         first_seen="2025-01-15T10:00:00Z",
         last_seen="2025-01-20T14:30:00Z",
-        status=IOCStatus.ACTIVE,
+        status=IoCStatus.ACTIVE,
     )
 
 
@@ -485,13 +485,13 @@ def sample_ioc_record():
 def sample_ioc_batch():
     """Create a batch of IoC records for testing."""
     return [
-        IOCRecord(
+        IoCRecord(
             id=i,
-            type=IOCType.DOMAIN,
+            type=IoCType.DOMAIN,
             value=f"evil{i}.com",
             first_seen="2025-01-15T10:00:00Z",
             last_seen="2025-01-20T14:30:00Z",
-            status=IOCStatus.ACTIVE,
+            status=IoCStatus.ACTIVE,
         )
         for i in range(1, 101)
     ]
@@ -527,10 +527,10 @@ pytest
 pytest --cov=scripts --cov-report=html
 
 # Belirli test dosyası
-pytest tests/test_validator.py
+pytest Tests/test_validator.py
 
 # Belirli test
-pytest tests/test_validator.py::test_valid_record_passes
+pytest Tests/test_validator.py::test_valid_record_passes
 ```
 
 ### CI Pipeline
@@ -538,7 +538,7 @@ pytest tests/test_validator.py::test_valid_record_passes
 ```yaml
 # .github/workflows/ci.yml
 - name: Run tests
-  run: pytest tests/ -v --tb=short
+  run: pytest Tests/ -v --tb=short
 ```
 
 ## Kalite Kapıları

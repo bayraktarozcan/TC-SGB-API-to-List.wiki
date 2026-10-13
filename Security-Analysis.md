@@ -131,7 +131,7 @@ permissions:
 | `hygiene.yml` | schedule, manual | contents: read | LOW |
 | `link-check.yml` | schedule, manual | contents: read | LOW |
 | `deploy.yml` | push to main | contents: read, pages: write, id-token: write | LOW |
-| `schedule.yml` | schedule (weekdays), manual | contents: write, pull-requests: write | MEDIUM |
+| `schedule.yml` | schedule (daily), manual | contents: write, pull-requests: write | MEDIUM |
 | `auto-merge.yml` | PR | contents: write, pull-requests: write | MEDIUM |
 
 ### Potential Attack Vectors
@@ -223,13 +223,13 @@ jobs:
           pip install -r requirements.txt
 
       - name: Lint
-        run: ruff check scripts/ tests/
+        run: ruff check Scripts/ Tests/
 
       - name: Type check
-        run: mypy scripts/
+        run: mypy Scripts/
 
       - name: Test
-        run: pytest tests/ --cov=scripts --cov-report=xml
+        run: pytest Tests/ --cov=Scripts --cov-report=xml
 
       - name: Upload coverage
         uses: codecov/codecov-action@v3
@@ -270,8 +270,8 @@ jobs:
 # Recommended permissions
 chmod 700 ~/.config/tc-sgb/           # Config directory
 chmod 600 ~/.config/tc-sgb/config.yaml  # Config file
-chmod 755 output/                      # Output directory
-chmod 644 output/*                     # Output files
+chmod 755 Output/                      # Output directory
+chmod 644 Output/*                     # Output files
 
 # Run as non-root user
 useradd -r -s /bin/false tc-sgb
@@ -330,7 +330,7 @@ logger.info(f"Processing {len(records)} records from {url}")  # Prefer structure
 from pydantic import BaseModel, Field, field_validator
 
 
-class IOCRecord(BaseModel):
+class IoCRecord(BaseModel):
     @field_validator("value")
     @classmethod
     def validate_value(cls, v: str) -> str:
@@ -546,7 +546,7 @@ permissions:
 | `hygiene.yml` | zamanlama, manuel | contents: read | DÜŞÜK |
 | `link-check.yml` | zamanlama, manuel | contents: read | DÜŞÜK |
 | `deploy.yml` | main'e push | contents: read, pages: write, id-token: write | DÜŞÜK |
-| `schedule.yml` | zamanlama (hafta içi), manuel | contents: write, pull-requests: write | ORTA |
+| `schedule.yml` | zamanlama (günlük), manuel | contents: write, pull-requests: write | ORTA |
 | `auto-merge.yml` | PR | contents: write, pull-requests: write | ORTA |
 
 ### Olası Saldırı Vektörleri
@@ -639,13 +639,13 @@ jobs:
           pip install -r requirements.txt
 
       - name: Lint
-        run: ruff check scripts/ tests/
+        run: ruff check Scripts/ Tests/
 
       - name: Type check
-        run: mypy scripts/
+        run: mypy Scripts/
 
       - name: Test
-        run: pytest tests/ --cov=scripts --cov-report=xml
+        run: pytest Tests/ --cov=Scripts --cov-report=xml
 
       - name: Upload coverage
         uses: codecov/codecov-action@v3
@@ -686,8 +686,8 @@ jobs:
 # Önerilen izinler
 chmod 700 ~/.config/tc-sgb/           # Yapılandırma dizini
 chmod 600 ~/.config/tc-sgb/config.yaml  # Yapılandırma dosyası
-chmod 755 output/                      # Çıktı dizini
-chmod 644 output/*                     # Çıktı dosyaları
+chmod 755 Output/                      # Çıktı dizini
+chmod 644 Output/*                     # Çıktı dosyaları
 
 # Kök olmayan kullanıcı olarak çalıştırma
 useradd -r -s /bin/false tc-sgb
@@ -746,7 +746,7 @@ logger.info(f"Processing {len(records)} records from {url}")  # Yapılandırılm
 from pydantic import BaseModel, Field, field_validator
 
 
-class IOCRecord(BaseModel):
+class IoCRecord(BaseModel):
     @field_validator("value")
     @classmethod
     def validate_value(cls, v: str) -> str:

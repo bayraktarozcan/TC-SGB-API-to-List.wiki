@@ -58,6 +58,22 @@ Each GitHub release includes:
 | Checksums | SHA-256 for all artifacts | ~1 KB |
 | Release notes | Auto-generated from PRs | ~10 KB |
 
+### Brave / AdGuard filter list
+
+Release-asset links are served as file downloads, which Brave rejects as custom
+filter lists. The AdGuard output is therefore also mirrored as plain text on the
+rolling single-commit `filter-lists` branch (no history kept, never needs Git LFS),
+refreshed daily by the Scheduled Fetch workflow. Three third-party feeds
+(Poland, Azerbaijan, Slovenia) ship on the same branch as separate lists; files
+are numbered so Brave (which sorts subscriptions by URL) shows them in country
+order (`04` is reserved for Lithuania):
+
+- Türkiye: <https://raw.githubusercontent.com/bayraktarozcan/TC-SGB-API-to-List/filter-lists/01-turkiye-sgb_adguard.txt>
+- Polonya: <https://raw.githubusercontent.com/bayraktarozcan/TC-SGB-API-to-List/filter-lists/02-polonya-certpl_adguard.txt>
+- Azerbaycan: <https://raw.githubusercontent.com/bayraktarozcan/TC-SGB-API-to-List/filter-lists/03-azerbaycan-blacklist_adguard.txt>
+- Slovenya: <https://raw.githubusercontent.com/bayraktarozcan/TC-SGB-API-to-List/filter-lists/05-slovenya-certsi_adguard.txt>
+- Subscribe in Brave via `brave://adblock` → Add filter list via URL.
+
 ### Release Process
 
 ```
@@ -108,7 +124,7 @@ pip install -e .
 
 ## Migration Notes
 - Config files now require `version: 2` key
-- See wiki/Migration.md for details
+- See Docs/Migration.md for details
 
 ## Full Changelog
 https://github.com/bayraktarozcan/TC-SGB-API-to-List/compare/v0.1.0.0...v0.1.1.0
@@ -152,11 +168,11 @@ dependencies = [
 ]
 
 [project.scripts]
-tc-sgb = "scripts.main:main"
+tc-sgb = "Scripts.main:main"
 
 [project.urls]
 Homepage = "https://github.com/bayraktarozcan/TC-SGB-API-to-List"
-Documentation = "https://github.com/bayraktarozcan/TC-SGB-API-to-List/tree/main/wiki"
+Documentation = "https://github.com/bayraktarozcan/TC-SGB-API-to-List/tree/main/Docs"
 Repository = "https://github.com/bayraktarozcan/TC-SGB-API-to-List"
 Issues = "https://github.com/bayraktarozcan/TC-SGB-API-to-List/issues"
 Changelog = "https://github.com/bayraktarozcan/TC-SGB-API-to-List/blob/main/CHANGELOG.md"
@@ -210,7 +226,7 @@ pipx install tc-sgb
 ### Output Directory Structure
 
 ```
-output/
+Output/
 ├── json/
 │   └── tc-sgb-iocs-2025-01-20.json
 ├── csv/
@@ -313,7 +329,7 @@ def generate_checksums(output_dir: Path) -> Path:
 name: Weekly Pipeline
 on:
   schedule:
-    - cron: "0 6 * * 1-5"  # Weekdays at 06:00 UTC
+    - cron: "0 19 * * *"  # Daily at 19:00 UTC
 
 jobs:
   fetch-and-process:
@@ -326,7 +342,7 @@ jobs:
         uses: actions/upload-artifact@v3
         with:
           name: daily-outputs
-          path: output/
+          path: Output/
           retention-days: 30
 ```
 
@@ -387,7 +403,7 @@ git push origin v1.1.1
 ### Documentation Versioning
 
 ```
-wiki/
+Docs/
 ├── v1.0/
 │   ├── Architecture.md
 │   └── ...
@@ -455,6 +471,21 @@ Her GitHub sürümü şunları içerir:
 | Doğrulama toplamları | Tüm artifactlar için SHA-256 | ~1 KB |
 | Sürüm notları | PR'lardan otomatik oluşturulmuş | ~10 KB |
 
+### Brave / AdGuard filtre listesi
+
+Release bağlantıları dosya indirme olarak sunulur ve Brave bunları özel filtre listesi
+olarak kabul etmez. Bu yüzden AdGuard çıktısı, yuvarlanan tek-commit'lik `filter-lists`
+dalında düz metin olarak da aynalanır (tarih tutulmaz, Git LFS gerekmez); Scheduled Fetch
+workflow'u ile her gün güncellenir. Üç üçüncü taraf akış (Polonya, Azerbaycan, Slovenya)
+aynı dalda ayrı listeler olarak yayınlanır; dosyalar numaralıdır, böylece Brave (abonelikleri
+URL'ye göre sıralar) onları ülke sırasıyla gösterir (`04` Litvanya için ayrılmıştır):
+
+- Türkiye: <https://raw.githubusercontent.com/bayraktarozcan/TC-SGB-API-to-List/filter-lists/01-turkiye-sgb_adguard.txt>
+- Polonya: <https://raw.githubusercontent.com/bayraktarozcan/TC-SGB-API-to-List/filter-lists/02-polonya-certpl_adguard.txt>
+- Azerbaycan: <https://raw.githubusercontent.com/bayraktarozcan/TC-SGB-API-to-List/filter-lists/03-azerbaycan-blacklist_adguard.txt>
+- Slovenya: <https://raw.githubusercontent.com/bayraktarozcan/TC-SGB-API-to-List/filter-lists/05-slovenya-certsi_adguard.txt>
+- Brave'de `brave://adblock` → Add filter list via URL ile abone olun.
+
 ### Yayın Süreci
 
 ```
@@ -505,7 +536,7 @@ pip install -e .
 
 ## Migration Notes
 - Config files now require `version: 2` key
-- See wiki/Migration.md for details
+- See Docs/Migration.md for details
 
 ## Full Changelog
 https://github.com/bayraktarozcan/TC-SGB-API-to-List/compare/v0.1.0.0...v0.1.1.0
@@ -549,11 +580,11 @@ dependencies = [
 ]
 
 [project.scripts]
-tc-sgb = "scripts.main:main"
+tc-sgb = "Scripts.main:main"
 
 [project.urls]
 Homepage = "https://github.com/bayraktarozcan/TC-SGB-API-to-List"
-Documentation = "https://github.com/bayraktarozcan/TC-SGB-API-to-List/tree/main/wiki"
+Documentation = "https://github.com/bayraktarozcan/TC-SGB-API-to-List/tree/main/Docs"
 Repository = "https://github.com/bayraktarozcan/TC-SGB-API-to-List"
 Issues = "https://github.com/bayraktarozcan/TC-SGB-API-to-List/issues"
 Changelog = "https://github.com/bayraktarozcan/TC-SGB-API-to-List/blob/main/CHANGELOG.md"
@@ -607,7 +638,7 @@ pipx install tc-sgb
 ### Çıkış Dizin Yapısı
 
 ```
-output/
+Output/
 ├── json/
 │   └── tc-sgb-iocs-2025-01-20.json
 ├── csv/
@@ -710,7 +741,7 @@ def generate_checksums(output_dir: Path) -> Path:
 name: Weekly Pipeline
 on:
   schedule:
-    - cron: "0 6 * * 1-5"  # Weekdays at 06:00 UTC
+    - cron: "0 19 * * *"  # Daily at 19:00 UTC
 
 jobs:
   fetch-and-process:
@@ -723,7 +754,7 @@ jobs:
         uses: actions/upload-artifact@v3
         with:
           name: daily-outputs
-          path: output/
+          path: Output/
           retention-days: 30
 ```
 
@@ -784,7 +815,7 @@ git push origin v1.1.1
 ### Belgeleme Sürümleme
 
 ```
-wiki/
+Docs/
 ├── v1.0/
 │   ├── Architecture.md
 │   └── ...

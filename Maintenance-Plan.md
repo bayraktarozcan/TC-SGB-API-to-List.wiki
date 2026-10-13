@@ -50,7 +50,7 @@ This document defines the ongoing maintenance procedures for the TC-SGB-API-to-L
 
     Task                     Schedule            Action
   +------------------------+-------------------+------------------------+
-  | Pipeline execution     | Mon-Fri 06:00 UTC | Fetch & process IoCs   |
+  | Pipeline execution     | Daily 19:00 UTC | Fetch & process IoCs   |
   | Dependency check       | Mon 09:00 UTC     | Dependabot scan        |
   | Test suite             | On every push     | CI pipeline            |
   | Output validation      | After pipeline    | Quality checks         |
@@ -99,7 +99,7 @@ pytest -m performance --benchmark-compare=0.001
 pytest -m performance --benchmark-only --benchmark-max-time=10
 
 # Review memory usage
-python -m memory_profiler scripts/main.py
+python -m memory_profiler Scripts/main.py
 ```
 
 ### Log Review
@@ -139,13 +139,13 @@ cat SECURITY.md
 
 ```bash
 # Full performance profile
-python -m cProfile -o profile.stats -m scripts.main
+python -m cProfile -o profile.stats -m Scripts.main
 
 # Analyze results
 python -m pstats profile.stats
 
 # Memory profile
-python -m memory_profiler scripts/main.py
+python -m memory_profiler Scripts/main.py
 
 # Generate performance report
 pytest -m performance --benchmark-json=monthly-benchmark.json
@@ -157,7 +157,7 @@ pytest -m performance --benchmark-json=monthly-benchmark.json
 |----------|--------------|------------------|
 | README.md | Installation instructions, usage examples | Feature changes |
 | CHANGELOG.md | Release notes completeness | Per release |
-| wiki/ | API analysis, data models | API changes |
+| Docs/ | API analysis, data models | API changes |
 | SECURITY.md | Security policy, vulnerability reporting | Quarterly |
 | CONTRIBUTING.md | Contribution guidelines | Process changes |
 
@@ -179,10 +179,10 @@ pip install --upgrade pytest mypy ruff
 pytest
 
 # Type check
-mypy scripts/
+mypy Scripts/
 
 # Lint
-ruff check scripts/ tests/
+ruff check Scripts/ Tests/
 ```
 
 ### Security Hardening Review
@@ -393,7 +393,7 @@ def check_pipeline_health():
 
 ```bash
 # Recover from corrupted output
-git checkout output/  # Restore from last known good
+git checkout Output/  # Restore from last known good
 
 # Recover from broken release
 pip install tc-sgb==0.2.0.0  # Install previous version
@@ -496,7 +496,7 @@ Bu belge, TC-SGB-API-to-List projesi için devam eden bakım prosedürlerini, d�
 
     Görev                    Zamanlama           Eylem
   +------------------------+-------------------+------------------------+
-  | Hat çalıştırması       | Hafta içi 06:00 UTC| IoC'leri çek ve işle   |
+  | Hat çalıştırması       | Her gün 19:00 UTC| IoC'leri çek ve işle   |
   | Bağımlılık kontrolü    | Pzt 09:00 UTC     | Dependabot taraması    |
   | Test paketi            | Her push'ta       | CI hattı               |
   | Çıkış doğrulama        | Hat sonrasında    | Kalite kontrolleri     |
@@ -545,7 +545,7 @@ pytest -m performance --benchmark-compare=0.001
 pytest -m performance --benchmark-only --benchmark-max-time=10
 
 # Bellek kullanımını incele
-python -m memory_profiler scripts/main.py
+python -m memory_profiler Scripts/main.py
 ```
 
 ### Günlük İncelemesi
@@ -585,13 +585,13 @@ cat SECURITY.md
 
 ```bash
 # Tam performans profili
-python -m cProfile -o profile.stats -m scripts.main
+python -m cProfile -o profile.stats -m Scripts.main
 
 # Sonuçları analiz et
 python -m pstats profile.stats
 
 # Bellek profili
-python -m memory_profiler scripts/main.py
+python -m memory_profiler Scripts/main.py
 
 # Performans raporu oluştur
 pytest -m performance --benchmark-json=monthly-benchmark.json
@@ -603,7 +603,7 @@ pytest -m performance --benchmark-json=monthly-benchmark.json
 |-------|----------------|---------------------|
 | README.md | Yükleme talimatları, kullanım örnekleri | Özellik değişiklikleri |
 | CHANGELOG.md | Sürüm notlarının eksiksizliği | Her yayında |
-| wiki/ | API analizi, veri modelleri | API değişiklikleri |
+| Docs/ | API analizi, veri modelleri | API değişiklikleri |
 | SECURITY.md | Güvenlik politikası, güvenlik açığı bildirimi | Üç Aylık |
 | CONTRIBUTING.md | Katkı yönergeleri | Süreç değişiklikleri |
 
@@ -625,10 +625,10 @@ pip install --upgrade pytest mypy ruff
 pytest
 
 # Tip kontrolü
-mypy scripts/
+mypy Scripts/
 
 # Lint
-ruff check scripts/ tests/
+ruff check Scripts/ Tests/
 ```
 
 ### Güvenlik Sertleştirmesi İncelemesi
@@ -840,7 +840,7 @@ def check_pipeline_health():
 
 ```bash
 # Bozulmuş çıkıştan kurtarma
-git checkout output/  # Bilinen son iyi durumdan geri yükle
+git checkout Output/  # Bilinen son iyi durumdan geri yükle
 
 # Bozulmuş yayından kurtarma
 pip install tc-sgb==0.2.0.0  # Önceki sürümü yükle

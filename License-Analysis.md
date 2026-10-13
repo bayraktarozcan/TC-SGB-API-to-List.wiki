@@ -129,7 +129,7 @@ This implies:
 +=====================================================================+
 
   1. Do NOT republish raw data on GitHub
-     - No output/*.json commits
+     - No Output/*.json commits
      - No IoC value listings in README
      - No bulk data dumps in issues/PRs
 
@@ -392,7 +392,7 @@ Bu şunları ima etmektedir:
 +=====================================================================+
 
   1. Ham veriyi GitHub'da yeniden yayınlamayın
-     - output/*.json提交 yok
+     - Output/*.json提交 yok
      - README'de IoC değer listeleri yok
      - Sorun taleplerinde/çekme isteklerinde toplu veri dökümleri yok
 

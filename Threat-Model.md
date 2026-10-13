@@ -92,7 +92,7 @@ This document presents a STRIDE-based threat model for the TC-SGB-API-to-List th
 
 | ID | Threat | Description | Likelihood | Impact | Mitigation |
 |----|--------|-------------|------------|--------|------------|
-| I-01 | API Key Exposure | If auth is ever added, keys exposed in logs/config | LOW | HIGH | Never log secrets, use environment variables |
+| I-01 | API Key Exposure | If auth is ever added, keys exposed in log files or config | LOW | HIGH | Never log secrets, use environment variables |
 | I-02 | IoC Data Leakage | Sensitive threat data exposed to unauthorized parties | MEDIUM | MEDIUM | Access controls on output files, secure distribution |
 | I-03 | Log Injection | Attacker injects data into logs to exfiltrate info | LOW | MEDIUM | Sanitize log inputs, structured logging |
 | I-04 | Metadata Disclosure | Processing metadata reveals infrastructure details | LOW | LOW | Minimize metadata in outputs |

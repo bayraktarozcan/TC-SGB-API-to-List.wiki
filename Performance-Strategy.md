@@ -83,12 +83,12 @@ This document defines performance benchmarks, measurement methodology, and optim
 
 ```python
 import pytest
-from scripts.src.client import AsyncAPIClient
-from scripts.src.validator import validate_ioc
-from scripts.src.normalizer import normalize_ioc
-from scripts.src.deduplicator import deduplicate
-from scripts.src.outputs import generate_all
-from scripts.src.pipeline import Pipeline
+from Scripts.src.client import AsyncAPIClient
+from Scripts.src.validator import validate_ioc
+from Scripts.src.normalizer import normalize_ioc
+from Scripts.src.deduplicator import deduplicate
+from Scripts.src.outputs import generate_all
+from Scripts.src.pipeline import Pipeline
 
 
 @pytest.mark.performance
@@ -191,7 +191,7 @@ def benchmark_cpu_usage():
 
 ```python
 import asyncio
-from scripts.src.client import AsyncAPIClient
+from Scripts.src.client import AsyncAPIClient
 
 
 async def benchmark_concurrent_fetch():
@@ -528,12 +528,12 @@ Bu belge, TC-SGB-API-to-List sistemi için çeşitli veri hacimlerinde performan
 
 ```python
 import pytest
-from scripts.src.client import AsyncAPIClient
-from scripts.src.validator import validate_ioc
-from scripts.src.normalizer import normalize_ioc
-from scripts.src.deduplicator import deduplicate
-from scripts.src.outputs import generate_all
-from scripts.src.pipeline import Pipeline
+from Scripts.src.client import AsyncAPIClient
+from Scripts.src.validator import validate_ioc
+from Scripts.src.normalizer import normalize_ioc
+from Scripts.src.deduplicator import deduplicate
+from Scripts.src.outputs import generate_all
+from Scripts.src.pipeline import Pipeline
 
 
 @pytest.mark.performance
@@ -636,7 +636,7 @@ def benchmark_cpu_usage():
 
 ```python
 import asyncio
-from scripts.src.client import AsyncAPIClient
+from Scripts.src.client import AsyncAPIClient
 
 
 async def benchmark_concurrent_fetch():

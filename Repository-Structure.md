@@ -26,7 +26,7 @@ TC-SGB-API-to-List/
 │   ├── FUNDING.yml
 │   └── pull_request_template.md
 │
-├── scripts/
+├── Scripts/
 │   ├── __init__.py                    # Package init
 │   ├── main.py                        # CLI entry point
 │   └── src/
@@ -40,7 +40,7 @@ TC-SGB-API-to-List/
 │       ├── outputs.py                 # Output generation (16 formats)
 │       └── pipeline.py                # Pipeline orchestrator
 │
-├── tests/                             # Flat test structure (no subdirs)
+├── Tests/                             # Flat test structure (no subdirs)
 │   ├── __init__.py
 │   ├── conftest.py                    # Shared fixtures
 │   ├── test_client.py
@@ -55,7 +55,7 @@ TC-SGB-API-to-List/
 │   ├── test_regression.py
 │   └── test_validator.py
 │
-├── output/                            # Generated output files
+├── Output/                            # Generated output files
 │   ├── .gitkeep
 │   ├── raw_records.json               # ⚠ Large-format files are NOT tracked in git — published to the rolling release `ioc-data`
 │   ├── threat_intel_adguard.txt
@@ -74,25 +74,25 @@ TC-SGB-API-to-List/
 │   ├── threat_intel_technitium.zone
 │   ├── threat_intel_unbound.conf
 │   ├── threat_intel_yaml.yaml         # ⚠ See note above (published via `ioc-data` release)
-│   └── logs/
+│   └── Logs/
 │       └── ioc_changelog.md
 │
-├── schema/
+├── Schema/
 │   ├── address.schema.json
 │   └── openapi.yaml
 │
-├── data/
+├── Data/
 │   └── .gitkeep
 │
-├── examples/
+├── Examples/
 │   └── .gitkeep
 │
-├── benchmark/
+├── Benchmark/
 │   └── .gitkeep
 │
-├── wiki/
-│   ├── _Footer.md
-│   ├── _Sidebar.md
+├── Docs/
+│   ├── Footer.md
+│   ├── Sidebar.md
 │   ├── API-Analysis.md
 │   ├── Architecture.md
 │   ├── Data-Flow.md
@@ -132,13 +132,13 @@ TC-SGB-API-to-List/
 
 ## Key Files Description
 
-### Source Code (`scripts/src/`)
+### Source Code (`Scripts/src/`)
 
 | File | Purpose |
 |------|---------|
 | `__init__.py` | Package init |
 | `client.py` | `AsyncAPIClient` class — async HTTP client with pagination, retries, and rate limiting |
-| `models.py` | Enums (`IOCType`, `DescriptionCategory`, `Source`, `ConnectionType`), Pydantic models (`PaginatedResponse`, `AddressRecord`, `DescriptionRecord`, `ConnectionTypeRecord`, `SourceRecord`, `IncidentRecord`, `AnnouncementRecord`, `ValidatedIOC`, `NormalizedIOC`, `ScoredIOC`, `PipelineStats`) |
+| `models.py` | Enums (`IoCType`, `DescriptionCategory`, `Source`, `ConnectionType`), Pydantic models (`PaginatedResponse`, `AddressRecord`, `DescriptionRecord`, `ConnectionTypeRecord`, `SourceRecord`, `IncidentRecord`, `AnnouncementRecord`, `ValidatedIoC`, `NormalizedIoC`, `ScoredIoC`, `PipelineStats`) |
 | `validator.py` | Functions: `validate_ioc()`, `validate_records_batch()`, plus IP/domain validation helpers |
 | `normalizer.py` | Functions: `normalize_ioc()`, `normalize_batch()`, plus type-specific normalizers |
 | `deduplicator.py` | `DeduplicationResult` class, functions: `deduplicate()`, `get_dedup_stats()` |
@@ -147,7 +147,7 @@ TC-SGB-API-to-List/
 | `pipeline.py` | `Pipeline` class (orchestrator), `run_pipeline_sync()` entry point |
 | `changelog.py` | Functions: `generate_changelog()`, `format_changelog_markdown()`, IoC diff engine |
 
-### Tests (`tests/`)
+### Tests (`Tests/`)
 
 Flat structure — no subdirectories. 15 files total, 487 tests, 99% coverage.
 
@@ -185,7 +185,7 @@ Flat structure — no subdirectories. 15 files total, 487 tests, 99% coverage.
 ```python
 # pipeline.py imports
 from .client import AsyncAPIClient
-from .models import AddressRecord, NormalizedIOC, PipelineStats, ScoredIOC, ValidatedIOC
+from .models import AddressRecord, NormalizedIoC, PipelineStats, ScoredIoC, ValidatedIoC
 from .normalizer import normalize_ioc
 from .quality import score_ioc
 from .validator import validate_ioc
@@ -204,21 +204,21 @@ from typing import Generic, TypeVar
 # validator.py imports
 import ipaddress, re
 from urllib.parse import urlparse
-from .models import AddressRecord, IOCType, ValidatedIOC
+from .models import AddressRecord, IoCType, ValidatedIoC
 
 # normalizer.py imports
 import re
 from urllib.parse import urlparse
-from .models import IOCType, NormalizedIOC, ValidatedIOC
+from .models import IoCType, NormalizedIoC, ValidatedIoC
 
 # deduplicator.py imports
 import logging
-from .models import IOCType, ScoredIOC
+from .models import IoCType, ScoredIoC
 
 # quality.py imports
 import ipaddress, re
 from urllib.parse import urlparse
-from .models import IOCType, NormalizedIOC, ScoredIOC
+from .models import IoCType, NormalizedIoC, ScoredIoC
 
 # outputs.py imports
 import csv, io, json, logging, sqlite3
@@ -226,7 +226,7 @@ from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
 import yaml
-from .models import IOCType, ScoredIOC
+from .models import IoCType, ScoredIoC
 ```
 
 ## Build Configuration
@@ -239,7 +239,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tc-sgb-api-list"
-version = "0.3.1.0"
+version = "0.3.2.0"
 description = "Threat Intelligence Pipeline for TC SGB API — IoC fetcher, validator, and multi-format exporter"
 requires-python = ">=3.11"
 license = "MIT"
@@ -251,10 +251,10 @@ dependencies = [
 ]
 
 [project.scripts]
-tc-sgb = "scripts.main:main"
+tc-sgb = "Scripts.main:main"
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["Tests"]
 
 [tool.ruff]
 target-version = "py311"
@@ -265,7 +265,7 @@ python_version = "3.11"
 strict = true
 
 [tool.coverage.run]
-source = ["scripts"]
+source = ["Scripts"]
 branch = true
 ```
 
@@ -294,7 +294,7 @@ TC-SGB-API-to-List/
 │   ├── FUNDING.yml
 │   └── pull_request_template.md
 │
-├── scripts/
+├── Scripts/
 │   ├── __init__.py                    # Paket başlatma
 │   ├── main.py                        # CLI giriş noktası
 │   └── src/
@@ -308,7 +308,7 @@ TC-SGB-API-to-List/
 │       ├── outputs.py                 # Çıktı üretimi (16 biçim)
 │       └── pipeline.py                # Hat orkestratörü
 │
-├── tests/                             # Düz test yapısı (alt dizin yok)
+├── Tests/                             # Düz test yapısı (alt dizin yok)
 │   ├── __init__.py
 │   ├── conftest.py                    # Paylaşılan fixture'lar
 │   ├── test_client.py
@@ -323,7 +323,7 @@ TC-SGB-API-to-List/
 │   ├── test_regression.py
 │   └── test_validator.py
 │
-├── output/                            # Üretilen çıktı dosyaları
+├── Output/                            # Üretilen çıktı dosyaları
 │   ├── .gitkeep
 │   ├── raw_records.json               # ⚠ Büyük biçim dosyaları git'te İZLENMEZ — `ioc-data` yuvarlanan release'i ile yayınlanır
 │   ├── threat_intel_adguard.txt
@@ -342,25 +342,25 @@ TC-SGB-API-to-List/
 │   ├── threat_intel_technitium.zone
 │   ├── threat_intel_unbound.conf
 │   ├── threat_intel_yaml.yaml         # ⚠ Yukarıdaki nota bakın (`ioc-data` release'i ile yayınlanır)
-│   └── logs/
+│   └── Logs/
 │       └── ioc_changelog.md
 │
-├── schema/
+├── Schema/
 │   ├── address.schema.json
 │   └── openapi.yaml
 │
-├── data/
+├── Data/
 │   └── .gitkeep
 │
-├── examples/
+├── Examples/
 │   └── .gitkeep
 │
-├── benchmark/
+├── Benchmark/
 │   └── .gitkeep
 │
-├── wiki/
-│   ├── _Footer.md
-│   ├── _Sidebar.md
+├── Docs/
+│   ├── Footer.md
+│   ├── Sidebar.md
 │   ├── API-Analysis.md
 │   ├── Architecture.md
 │   ├── Data-Flow.md
@@ -400,13 +400,13 @@ TC-SGB-API-to-List/
 
 ## Temel Dosya Açıklamaları
 
-### Kaynak Kodu (`scripts/src/`)
+### Kaynak Kodu (`Scripts/src/`)
 
 | Dosya | Amaç |
 |-------|------|
 | `__init__.py` | Paket başlatma |
 | `client.py` | `AsyncAPIClient` sınıfı — sayfalama, yeniden deneme ve hız sınırlama ile asenkron HTTP istemcisi |
-| `models.py` | Enum'lar (`IOCType`, `DescriptionCategory`, `Source`, `ConnectionType`), Pydantic modelleri (`PaginatedResponse`, `AddressRecord`, `DescriptionRecord`, `ConnectionTypeRecord`, `SourceRecord`, `IncidentRecord`, `AnnouncementRecord`, `ValidatedIOC`, `NormalizedIOC`, `ScoredIOC`, `PipelineStats`) |
+| `models.py` | Enum'lar (`IoCType`, `DescriptionCategory`, `Source`, `ConnectionType`), Pydantic modelleri (`PaginatedResponse`, `AddressRecord`, `DescriptionRecord`, `ConnectionTypeRecord`, `SourceRecord`, `IncidentRecord`, `AnnouncementRecord`, `ValidatedIoC`, `NormalizedIoC`, `ScoredIoC`, `PipelineStats`) |
 | `validator.py` | Fonksiyonlar: `validate_ioc()`, `validate_records_batch()`, IP/alan adı doğrulama yardımcıları |
 | `normalizer.py` | Fonksiyonlar: `normalize_ioc()`, `normalize_batch()`, türe özgü normalleştiriciler |
 | `deduplicator.py` | `DeduplicationResult` sınıfı, fonksiyonlar: `deduplicate()`, `get_dedup_stats()` |
@@ -415,7 +415,7 @@ TC-SGB-API-to-List/
 | `pipeline.py` | `Pipeline` sınıfı (orkestratör), `run_pipeline_sync()` giriş noktası |
 | `changelog.py` | Fonksiyonlar: `generate_changelog()`, `format_changelog_markdown()`, IoC fark motoru |
 
-### Testler (`tests/`)
+### Testler (`Tests/`)
 
 Düz yapı — alt dizin yok. Toplam 15 dosya, 487 test, %99 kapsama.
 
@@ -453,7 +453,7 @@ Düz yapı — alt dizin yok. Toplam 15 dosya, 487 test, %99 kapsama.
 ```python
 # pipeline.py imports
 from .client import AsyncAPIClient
-from .models import AddressRecord, NormalizedIOC, PipelineStats, ScoredIOC, ValidatedIOC
+from .models import AddressRecord, NormalizedIoC, PipelineStats, ScoredIoC, ValidatedIoC
 from .normalizer import normalize_ioc
 from .quality import score_ioc
 from .validator import validate_ioc
@@ -472,21 +472,21 @@ from typing import Generic, TypeVar
 # validator.py imports
 import ipaddress, re
 from urllib.parse import urlparse
-from .models import AddressRecord, IOCType, ValidatedIOC
+from .models import AddressRecord, IoCType, ValidatedIoC
 
 # normalizer.py imports
 import re
 from urllib.parse import urlparse
-from .models import IOCType, NormalizedIOC, ValidatedIOC
+from .models import IoCType, NormalizedIoC, ValidatedIoC
 
 # deduplicator.py imports
 import logging
-from .models import IOCType, ScoredIOC
+from .models import IoCType, ScoredIoC
 
 # quality.py imports
 import ipaddress, re
 from urllib.parse import urlparse
-from .models import IOCType, NormalizedIOC, ScoredIOC
+from .models import IoCType, NormalizedIoC, ScoredIoC
 
 # outputs.py imports
 import csv, io, json, logging, sqlite3
@@ -494,7 +494,7 @@ from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
 import yaml
-from .models import IOCType, ScoredIOC
+from .models import IoCType, ScoredIoC
 ```
 
 ## Derleme Yapılandırması
@@ -507,7 +507,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tc-sgb-api-list"
-version = "0.3.1.0"
+version = "0.3.2.0"
 description = "Threat Intelligence Pipeline for TC SGB API — IoC fetcher, validator, and multi-format exporter"
 requires-python = ">=3.11"
 license = "MIT"
@@ -519,10 +519,10 @@ dependencies = [
 ]
 
 [project.scripts]
-tc-sgb = "scripts.main:main"
+tc-sgb = "Scripts.main:main"
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["Tests"]
 
 [tool.ruff]
 target-version = "py311"
@@ -533,6 +533,6 @@ python_version = "3.11"
 strict = true
 
 [tool.coverage.run]
-source = ["scripts"]
+source = ["Scripts"]
 branch = true
 ```

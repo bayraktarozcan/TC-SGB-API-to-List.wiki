@@ -150,7 +150,7 @@ This document describes the complete data flow through the TC-SGB-API-to-List th
 |  +------------------------------------------------+
 |                                                   |
 |  Output:                                          |
-|  - valid_records: List[IOCRecord]                 |
+|  - valid_records: List[IoCRecord]                 |
 |  - invalid_records: List[ValidationError]         |
 |  - validation_stats: ValidationReport             |
 |                                                   |
@@ -386,10 +386,10 @@ This document describes the complete data flow through the TC-SGB-API-to-List th
 |  Release Artifacts:                               |
 |  - tc-sgb-{version}.tar.gz                       |
 |  - tc_sgb-{version}-py3-none-any.whl             |
-|  - output/*.json                                  |
-|  - output/*.csv                                   |
-|  - output/*.stix.json                             |
-|  - output/report.html                             |
+|  - Output/*.json                                  |
+|  - Output/*.csv                                   |
+|  - Output/*.stix.json                             |
+|  - Output/report.html                             |
 |                                                   |
 +---------------------------------------------------+
 ```
@@ -613,7 +613,7 @@ Bu belge, TC-SGB-API-to-List tehdit istihbaratı hattındaki API alımından nih
 |  +------------------------------------------------+
 |                                                   |
 |  Output:                                          |
-|  - valid_records: List[IOCRecord]                 |
+|  - valid_records: List[IoCRecord]                 |
 |  - invalid_records: List[ValidationError]         |
 |  - validation_stats: ValidationReport             |
 |                                                   |
@@ -849,10 +849,10 @@ Bu belge, TC-SGB-API-to-List tehdit istihbaratı hattındaki API alımından nih
 |  Release Artifacts:                               |
 |  - tc-sgb-{version}.tar.gz                       |
 |  - tc_sgb-{version}-py3-none-any.whl             |
-|  - output/*.json                                  |
-|  - output/*.csv                                   |
-|  - output/*.stix.json                             |
-|  - output/report.html                             |
+|  - Output/*.json                                  |
+|  - Output/*.csv                                   |
+|  - Output/*.stix.json                             |
+|  - Output/report.html                             |
 |                                                   |
 +---------------------------------------------------+
 ```

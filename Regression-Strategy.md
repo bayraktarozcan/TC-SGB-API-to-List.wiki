@@ -40,7 +40,7 @@ This document defines the regression testing approach for the TC-SGB-API-to-List
 **Snapshot Files**:
 
 ```
-tests/regression/snapshots/
+Tests/regression/snapshots/
 ├── expected_output.json       # Full JSON output
 ├── expected_stix.json         # STIX 2.1 output
 ├── expected_csv.csv           # CSV output
@@ -70,7 +70,7 @@ tests/regression/snapshots/
 
 ```python
 import pytest
-from scripts.src.pipeline import Pipeline, run_pipeline_sync
+from Scripts.src.pipeline import Pipeline, run_pipeline_sync
 
 @pytest.mark.regression
 class TestOutputStability:
@@ -222,7 +222,7 @@ class TestFormatCompatibility:
 ### Test Dataset Versions
 
 ```
-tests/regression/data/
+Tests/regression/Data/
 ├── v1.0.0/
 │   ├── input_records.json
 │   ├── expected_output.json
@@ -243,13 +243,13 @@ tests/regression/data/
 def regression_dataset():
     """Create deterministic regression test dataset."""
     return [
-        IOCRecord(
+        IoCRecord(
             id=i,
-            type=list(IOCType)[i % 5],
+            type=list(IoCType)[i % 5],
             value=f"test{i}.example.com",
             first_seen=f"2025-01-{i:02d}T10:00:00Z",
             last_seen=f"2025-01-{i:02d}T14:00:00Z",
-            status=IOCStatus.ACTIVE,
+            status=IoCStatus.ACTIVE,
         )
         for i in range(1, 101)
     ]
@@ -267,7 +267,7 @@ pytest -m regression
 pytest -m regression --snapshot-update
 
 # Run specific regression test
-pytest tests/regression/test_regression.py::TestOutputStability::test_json_output_stable
+pytest Tests/regression/test_regression.py::TestOutputStability::test_json_output_stable
 
 # Compare performance baseline
 pytest -m performance --benchmark-compare=0.001
@@ -294,7 +294,7 @@ When output changes intentionally:
 
 ```bash
 # 1. Review the changes
-git diff tests/regression/snapshots/
+git diff Tests/regression/snapshots/
 
 # 2. Update snapshots
 pytest -m regression --snapshot-update
@@ -303,7 +303,7 @@ pytest -m regression --snapshot-update
 pytest -m regression
 
 # 4. Commit updated snapshots
-git add tests/regression/snapshots/
+git add Tests/regression/snapshots/
 git commit -m "chore: update regression snapshots for v1.1.0"
 ```
 
@@ -372,7 +372,7 @@ Bu belge, TC-SGB-API-to-List projesi için regresyon testi yaklaşımını tanı
 **Anlık Görüntü Dosyaları**:
 
 ```
-tests/regression/snapshots/
+Tests/regression/snapshots/
 ├── expected_output.json       # Tam JSON çıktısı
 ├── expected_stix.json         # STIX 2.1 çıktısı
 ├── expected_csv.csv           # CSV çıktısı
@@ -402,7 +402,7 @@ tests/regression/snapshots/
 
 ```python
 import pytest
-from scripts.src.pipeline import Pipeline, run_pipeline_sync
+from Scripts.src.pipeline import Pipeline, run_pipeline_sync
 
 @pytest.mark.regression
 class TestOutputStability:
@@ -554,7 +554,7 @@ class TestFormatCompatibility:
 ### Test Veri Seti Sürümleri
 
 ```
-tests/regression/data/
+Tests/regression/Data/
 ├── v1.0.0/
 │   ├── input_records.json
 │   ├── expected_output.json
@@ -575,13 +575,13 @@ tests/regression/data/
 def regression_dataset():
     """Create deterministic regression test dataset."""
     return [
-        IOCRecord(
+        IoCRecord(
             id=i,
-            type=list(IOCType)[i % 5],
+            type=list(IoCType)[i % 5],
             value=f"test{i}.example.com",
             first_seen=f"2025-01-{i:02d}T10:00:00Z",
             last_seen=f"2025-01-{i:02d}T14:00:00Z",
-            status=IOCStatus.ACTIVE,
+            status=IoCStatus.ACTIVE,
         )
         for i in range(1, 101)
     ]
@@ -599,7 +599,7 @@ pytest -m regression
 pytest -m regression --snapshot-update
 
 # Run specific regression test
-pytest tests/regression/test_regression.py::TestOutputStability::test_json_output_stable
+pytest Tests/regression/test_regression.py::TestOutputStability::test_json_output_stable
 
 # Compare performance baseline
 pytest -m performance --benchmark-compare=0.001
@@ -626,7 +626,7 @@ pytest -m performance --benchmark-compare=0.001
 
 ```bash
 # 1. Review the changes
-git diff tests/regression/snapshots/
+git diff Tests/regression/snapshots/
 
 # 2. Update snapshots
 pytest -m regression --snapshot-update
@@ -635,7 +635,7 @@ pytest -m regression --snapshot-update
 pytest -m regression
 
 # 4. Commit updated snapshots
-git add tests/regression/snapshots/
+git add Tests/regression/snapshots/
 git commit -m "chore: update regression snapshots for v1.1.0"
 ```
 

@@ -21,6 +21,7 @@
 - [Risk Analysis](Risk-Analysis#-english)
 - [Roadmap](Roadmap#-english)
 - [Legal Notices](Legal-Notices#-english)
+- [Troubleshooting](Troubleshooting#-english)
 
 ## Türkçe
 
@@ -43,6 +44,7 @@
 - [Risk Analizi](Risk-Analysis#-türkçe)
 - [Yol Haritası](Roadmap#-türkçe)
 - [Yasal Bildirimler](Legal-Notices#-türkçe)
+- [Sorun Giderme](Troubleshooting#-türkçe)
 
 ---
 
